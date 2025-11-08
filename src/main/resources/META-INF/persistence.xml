@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+    <persistence-unit name="hibernate-demo-unit">
+        <!-- here we are telling to treat student as a persistent entity-->
+        <class>com.HibernateDemo.Student</class>
+        <properties>
+            <!-- Database connection -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5434/HibernateDemo"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="Champ@1911"/>
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+
+            <!-- Hibernate options -->
+            <!-- if the table doesn't exit create using-->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <!-- telling hibernate which version of dialect we are using- sql,postgresql-->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <!-- show every SQL code when Hibernate executes-->
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
